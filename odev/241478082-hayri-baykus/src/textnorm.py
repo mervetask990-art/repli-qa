@@ -41,3 +41,27 @@ def has(norm: str, pattern: str) -> bool:
 
 def first_hit(norm: str, patterns: list[str]) -> str | None:
     return next((p for p in patterns if has(norm, p)), None)
+
+
+def surface(raw: str, norm: str, pattern: str) -> str:
+    """Eşleşen kalıbın kullanıcının yazdığı haldeki karşılığı ("Neden seçildi?" paneli için).
+
+    'gun kaldi' kalıbı + "3 gün kaldı…" → "gün kaldı". Katlama harf değiştirir ama kelime sayısını korur;
+    hizalama bozulursa (nadir Unicode harfleri) güvenli tarafta kalıp kendisi döner.
+    """
+    low = (raw or "").replace("İ", "i").replace("I", "ı").lower()
+    disp = re.sub(r"[^\w]+", " ", low).split()
+    toks = norm.split()
+    if len(disp) != len(toks):
+        return pattern
+    words = []
+    for part in pattern.split("+"):
+        part = part.strip()
+        k = part.count(" ") + 1
+        for i in range(len(toks) - k + 1):
+            if " ".join(toks[i:i + k]).startswith(part):
+                words.append(" ".join(disp[i:i + k]))
+                break
+        else:
+            words.append(part)
+    return " + ".join(words)

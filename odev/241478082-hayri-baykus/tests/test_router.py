@@ -139,6 +139,14 @@ class TestNormalizationAndRepeat(unittest.TestCase):
         from textnorm import normalize
         self.assertEqual(normalize("ABİ KİTABI AÇAMIYORUM 😭"), "abi kitabi acamiyorum")
 
+    def test_reason_shows_users_own_words(self):
+        res = Router(llm_client=None).route("3 gün kaldı matematik fizik kimya var matematikte çok kötüyüm")
+        self.assertIn("'gün kaldı'", res["reason"])            # katlanmış 'gun kaldi' değil
+        from textnorm import normalize, surface
+        raw = "ABİ masaya oturuyom 😭 telefon yüzünden"
+        self.assertEqual(surface(raw, normalize(raw), "telefon"), "telefon")
+        self.assertEqual(surface(raw, normalize(raw), "abi"), "abi")
+
     def test_repeat_is_cached_and_consistent(self):
         r = Router(llm_client=None)
         a = r.route("Notlarımı tekrar tekrar okuyorum ama hatırlamıyorum")

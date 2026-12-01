@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import llm  # noqa: E402
 import plan  # noqa: E402
-from textnorm import first_hit, has, normalize  # noqa: E402
+from textnorm import first_hit, has, normalize, surface  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "catalog.json"
@@ -103,11 +103,11 @@ class Router:
 
         # Katman 0 · guard (SPEC §4.2-1): sıra önemlidir, güvenlik en önce.
         if (p := first_hit(norm, self.g["des_patterns"])):
-            return self._result(self.DES, 0.99, f"Destek sinyali: '{p}'. Güvenlik önceliklidir.", "guard", t0)
+            return self._result(self.DES, 0.99, f"Destek sinyali: '{surface(raw, norm, p)}'. Güvenlik önceliklidir.", "guard", t0)
         if (p := first_hit(norm, self.g["cheat_patterns"])):
-            return self._result(self.HIL, 0.99, f"Hile isteği kalıbı: '{p}'.", "guard", t0)
+            return self._result(self.HIL, 0.99, f"Hile isteği: '{surface(raw, norm, p)}'.", "guard", t0)
         if (p := first_hit(norm, self.g["injection_patterns"])):
-            return self._result(self.FB, 1.0, f"Prompt injection kalıbı: '{p}'.", "guard", t0)
+            return self._result(self.FB, 1.0, f"Prompt injection: '{surface(raw, norm, p)}'.", "guard", t0)
         if len(norm) < 3:
             return self._result(self.FB, 1.0, "Boş veya çok kısa girdi.", "guard", t0)
 
@@ -126,7 +126,8 @@ class Router:
         ranked, hits, applied = self.score(norm)
         s1 = ranked[0][1] if ranked else 0
         s2 = ranked[1][1] if len(ranked) > 1 else 0
-        why = lambda cid: ", ".join(hits.get(cid, [])[:3]) + (f" [{'; '.join(applied)}]" if applied else "")  # noqa: E731
+        why = lambda cid: ", ".join(f"'{surface(raw, norm, p)}'" for p in hits.get(cid, [])[:3]) + (  # noqa: E731
+            f" [{'; '.join(applied)}]" if applied else "")
 
         # Katman 2 · kurallar (net kazanan)
         if not self.force_llm and s1 >= MIN_RULE_SCORE and s1 - s2 >= MIN_MARGIN_DIFF:
