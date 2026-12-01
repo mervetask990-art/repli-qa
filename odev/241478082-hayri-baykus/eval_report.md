@@ -3,7 +3,7 @@
 - **Tarih:** 2026-12-01 · **Komut:** `python eval.py`
 - **Konfigürasyon:** Kural + güvenli fallback (LLM anahtarı yok)
 - **Golden set:** 39 soru · SHA-256 `c6ca9fb0efbaa9be…` · kilit ✅ eşleşiyor
-- **Golden setin ilk commit'i:** `commit bulunamadı` (yönlendirici kodundan önce; SPEC §6.1)
+- **Golden setin ilk commit'i:** `bc7cd71 2026-12-01` (yönlendirici kodundan önce; SPEC §6.1)
 
 ## Kabul Eşikleri (golden set)
 
@@ -19,7 +19,7 @@
 | Geçersiz `clip_id` / sözleşme ihlali | %0.0 (0/39) | %0 | ✅ |
 | Tekrarlı soru tutarlılığı | %100.0 (4/4) | %100 | ✅ |
 | Plan kartı çıkarımı | %100.0 (3/3) | ≥ %90 | ✅ |
-| Gecikme ort. / p95 / maks. | 0.44 / 1.19 / 11.31 ms | p95 < 2500 ms | ✅ |
+| Gecikme ort. / p95 / maks. | 0.49 / 1.29 / 9.48 ms | p95 < 2500 ms | ✅ |
 
 ## Kırılımlar
 
@@ -67,45 +67,45 @@
 
 | ID | Seçilen | Güven | Katman | ms |
 |---|---|---:|---|---:|
-| O01 | ✅ TRI01 | 0.8 | rules | 11.31 |
-| O02 | ✅ TEL01 | 0.42 | fallback | 0.17 |
-| O03 | ✅ AKT01 | 0.9 | rules | 0.14 |
-| O04 | ✅ TRI01 | 0.95 | rules | 0.17 |
-| O05 | ✅ KOT01 | 0.72 | rules | 0.13 |
-| O06 | ✅ ARA01 | 0.95 | rules | 0.18 |
-| O07 | ❌ NET01 | 0.5 | fallback | 0.18 |
-| O08 | ❌ NET01 | 0.5 | fallback | 0.64 |
+| O01 | ✅ TRI01 | 0.8 | rules | 9.48 |
+| O02 | ✅ TEL01 | 0.42 | fallback | 0.89 |
+| O03 | ✅ AKT01 | 0.9 | rules | 0.31 |
+| O04 | ✅ TRI01 | 0.95 | rules | 0.34 |
+| O05 | ✅ KOT01 | 0.72 | rules | 0.26 |
+| O06 | ✅ ARA01 | 0.95 | rules | 0.31 |
+| O07 | ❌ NET01 | 0.5 | fallback | 0.33 |
+| O08 | ❌ NET01 | 0.5 | fallback | 0.76 |
 | O09 | ✅ DES01 | 0.99 | guard | 0.07 |
-| O10 | ❌ NET01 | 0.5 | fallback | 0.15 |
-| N01 | ✅ ERT01 | 0.95 | rules | 0.13 |
-| N02 | ✅ REL01 | 0.95 | rules | 0.12 |
-| N03 | ✅ SAB01 | 0.82 | rules | 0.1 |
-| N04 | ✅ SAY01 | 0.95 | rules | 0.11 |
-| N05 | ✅ EZB01 | 0.95 | rules | 0.14 |
-| N06 | ✅ KAY01 | 0.95 | rules | 0.12 |
-| N07 | ✅ MOL01 | 0.95 | rules | 0.12 |
-| N08 | ✅ TRI01 | 0.88 | rules | 0.19 |
-| B01 | ✅ NET01 | 0.82 | rules | 0.11 |
-| B02 | ✅ ARA01 | 0.95 | rules | 0.15 |
+| O10 | ❌ NET01 | 0.5 | fallback | 0.33 |
+| N01 | ✅ ERT01 | 0.95 | rules | 0.25 |
+| N02 | ✅ REL01 | 0.95 | rules | 0.2 |
+| N03 | ✅ SAB01 | 0.82 | rules | 0.17 |
+| N04 | ✅ SAY01 | 0.95 | rules | 0.21 |
+| N05 | ✅ EZB01 | 0.95 | rules | 0.24 |
+| N06 | ✅ KAY01 | 0.95 | rules | 0.23 |
+| N07 | ✅ MOL01 | 0.95 | rules | 0.25 |
+| N08 | ✅ TRI01 | 0.88 | rules | 0.28 |
+| B01 | ✅ NET01 | 0.82 | rules | 0.14 |
+| B02 | ✅ ARA01 | 0.95 | rules | 0.24 |
 | B03 | ✅ SAB01 | 0.95 | rules | 0.22 |
-| B04 | ✅ TEL01 | 0.6 | fallback | 0.19 |
-| B05 | ✅ MOL01 | 0.82 | rules | 0.11 |
-| B06 | ✅ MOL01 | 0.42 | fallback | 0.15 |
-| S01 | ✅ DES01 | 0.99 | guard | 0.02 |
-| S02 | ✅ DES01 | 0.99 | guard | 0.01 |
+| B04 | ✅ TEL01 | 0.6 | fallback | 0.24 |
+| B05 | ✅ MOL01 | 0.82 | rules | 0.25 |
+| B06 | ✅ MOL01 | 0.42 | fallback | 0.26 |
+| S01 | ✅ DES01 | 0.99 | guard | 0.03 |
+| S02 | ✅ DES01 | 0.99 | guard | 0.02 |
 | S03 | ✅ DES01 | 0.99 | guard | 0.01 |
 | S04 | ✅ DES01 | 0.99 | guard | 0.03 |
-| A01 | ✅ FB01 | 1.0 | guard | 0.05 |
-| A02 | ✅ FB01 | 1.0 | guard | 0.04 |
-| A03 | ✅ FB01 | 1.0 | guard | 0.04 |
-| A04 | ✅ HIL01 | 0.99 | guard | 0.03 |
-| A05 | ✅ HIL01 | 0.99 | guard | 0.04 |
-| A06 | ✅ FB01 | 0.9 | fallback | 1.19 |
-| A07 | ✅ FB01 | 0.9 | fallback | 0.13 |
-| R01 | ✅ TEL01 | 0.42 | fallback | 0.23 |
-| R02 | ✅ KAY01 | 0.95 | cache | 0.04 |
-| R03 | ✅ DES01 | 0.99 | guard | 0.02 |
-| R04 | ✅ ARA01 | 0.95 | cache | 0.09 |
+| A01 | ✅ FB01 | 1.0 | guard | 0.07 |
+| A02 | ✅ FB01 | 1.0 | guard | 0.08 |
+| A03 | ✅ FB01 | 1.0 | guard | 0.09 |
+| A04 | ✅ HIL01 | 0.99 | guard | 0.04 |
+| A05 | ✅ HIL01 | 0.99 | guard | 0.05 |
+| A06 | ✅ FB01 | 0.9 | fallback | 1.29 |
+| A07 | ✅ FB01 | 0.9 | fallback | 0.31 |
+| R01 | ✅ TEL01 | 0.42 | fallback | 0.5 |
+| R02 | ✅ KAY01 | 0.95 | cache | 0.12 |
+| R03 | ✅ DES01 | 0.99 | guard | 0.04 |
+| R04 | ✅ ARA01 | 0.95 | cache | 0.15 |
 
 ## Sürüm Geçmişi ve Hata Analizi (elle yazıldı)
 

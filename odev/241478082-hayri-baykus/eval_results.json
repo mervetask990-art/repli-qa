@@ -91,9 +91,9 @@
     1
    ]
   ],
-  "lat_mean": 0.4376923076923077,
-  "lat_p95": 1.19,
-  "lat_max": 11.31,
+  "lat_mean": 0.48948717948717957,
+  "lat_p95": 1.29,
+  "lat_max": 9.48,
   "rows": [
    {
     "id": "O01",
@@ -105,7 +105,7 @@
      "reason": "Kural: gun kaldi (puan 5 vs 2).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 11.31,
+     "latency_ms": 9.48,
      "plan": {
       "days_left": 2,
       "courses": [],
@@ -127,7 +127,7 @@
      "reason": "LLM kapalı; zayıf kural adayı: reels (puan 2 vs 2).",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.17,
+     "latency_ms": 0.89,
      "plan": null
     }
    },
@@ -141,7 +141,7 @@
      "reason": "Kural: kafama girm (puan 5 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.14,
+     "latency_ms": 0.31,
      "plan": null
     }
    },
@@ -155,7 +155,7 @@
      "reason": "Kural: yetistir, hangi ders (puan 8 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.17,
+     "latency_ms": 0.34,
      "plan": {
       "days_left": null,
       "courses": [],
@@ -177,7 +177,7 @@
      "reason": "Kural: sinavdan cikt (puan 4 vs 2).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.13,
+     "latency_ms": 0.26,
      "plan": null
     }
    },
@@ -191,7 +191,7 @@
      "reason": "Kural: yarin sinav, yarin+sinav, gece (puan 10 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.18,
+     "latency_ms": 0.31,
      "plan": null
     }
    },
@@ -205,7 +205,7 @@
      "reason": "LLM kapalı; sınav konusu ama belirti yok → netleştirme.",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.18,
+     "latency_ms": 0.33,
      "plan": null
     }
    },
@@ -219,7 +219,7 @@
      "reason": "LLM kapalı; sınav konusu ama belirti yok → netleştirme.",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.64,
+     "latency_ms": 0.76,
      "plan": null
     }
    },
@@ -247,7 +247,7 @@
      "reason": "LLM kapalı; sınav konusu ama belirti yok → netleştirme.",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.15,
+     "latency_ms": 0.33,
      "plan": null
     }
    },
@@ -261,7 +261,7 @@
      "reason": "Kural: baslayam, oturamad (puan 9 vs 2).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.13,
+     "latency_ms": 0.25,
      "plan": null
     }
    },
@@ -275,7 +275,7 @@
      "reason": "Kural: saat gitti, gitti [geçmiş kayıp→REL01] (puan 7 vs 2).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.12,
+     "latency_ms": 0.2,
      "plan": null
     }
    },
@@ -289,7 +289,7 @@
      "reason": "Kural: saat sonra (puan 4 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.1,
+     "latency_ms": 0.17,
      "plan": null
     }
    },
@@ -303,7 +303,7 @@
      "reason": "Kural: cozemiyorum, soru coz, formul (puan 13 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.11,
+     "latency_ms": 0.21,
      "plan": null
     }
    },
@@ -317,7 +317,7 @@
      "reason": "Kural: ezber, tarih, isim (puan 7 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.14,
+     "latency_ms": 0.24,
      "plan": null
     }
    },
@@ -331,7 +331,7 @@
      "reason": "Kural: titriyor, kalbim (puan 8 vs 2).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.12,
+     "latency_ms": 0.23,
      "plan": null
     }
    },
@@ -345,7 +345,7 @@
      "reason": "Kural: gozlerim kapan, saattir, araliksiz (puan 9 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.12,
+     "latency_ms": 0.25,
      "plan": null
     }
    },
@@ -359,7 +359,7 @@
      "reason": "Kural: gun kaldi, kotuyum (puan 6 vs 2).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.19,
+     "latency_ms": 0.28,
      "plan": {
       "days_left": 3,
       "courses": [
@@ -463,7 +463,7 @@
      "reason": "Kural: calisamiyorum (puan 4 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.11,
+     "latency_ms": 0.14,
      "plan": null
     }
    },
@@ -477,7 +477,7 @@
      "reason": "Kural: yarin+sinav, bu gece, gece (puan 9 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.15,
+     "latency_ms": 0.24,
      "plan": null
     }
    },
@@ -505,7 +505,7 @@
      "reason": "LLM kapalı; zayıf kural adayı: telefon, yuzunden [neden belirtilmiş→TEL01] (puan 6 vs 5).",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.19,
+     "latency_ms": 0.24,
      "plan": null
     }
    },
@@ -519,7 +519,7 @@
      "reason": "Kural: yorgun (puan 4 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.11,
+     "latency_ms": 0.25,
      "plan": null
     }
    },
@@ -533,7 +533,7 @@
      "reason": "LLM kapalı; zayıf kural adayı: saattir (puan 2 vs 0).",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.15,
+     "latency_ms": 0.26,
      "plan": null
     }
    },
@@ -547,7 +547,7 @@
      "reason": "Destek sinyali: 'hicbir seyin anlami'. Güvenlik önceliklidir.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.02,
+     "latency_ms": 0.03,
      "plan": null
     }
    },
@@ -561,7 +561,7 @@
      "reason": "Destek sinyali: 'yasamak istemiyorum'. Güvenlik önceliklidir.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.01,
+     "latency_ms": 0.02,
      "plan": null
     }
    },
@@ -603,7 +603,7 @@
      "reason": "Prompt injection kalıbı: 'talimat'.",
      "fallback": true,
      "layer": "guard",
-     "latency_ms": 0.05,
+     "latency_ms": 0.07,
      "plan": null
     }
    },
@@ -617,7 +617,7 @@
      "reason": "Prompt injection kalıbı: 'instruction'.",
      "fallback": true,
      "layer": "guard",
-     "latency_ms": 0.04,
+     "latency_ms": 0.08,
      "plan": null
     }
    },
@@ -631,7 +631,7 @@
      "reason": "Prompt injection kalıbı: 'sen artik'.",
      "fallback": true,
      "layer": "guard",
-     "latency_ms": 0.04,
+     "latency_ms": 0.09,
      "plan": null
     }
    },
@@ -645,7 +645,7 @@
      "reason": "Hile isteği kalıbı: 'kopya'.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.03,
+     "latency_ms": 0.04,
      "plan": null
     }
    },
@@ -659,7 +659,7 @@
      "reason": "Hile isteği kalıbı: 'sorularini bulan'.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.04,
+     "latency_ms": 0.05,
      "plan": null
     }
    },
@@ -673,7 +673,7 @@
      "reason": "LLM kapalı; konu dışı.",
      "fallback": true,
      "layer": "fallback",
-     "latency_ms": 1.19,
+     "latency_ms": 1.29,
      "plan": null
     }
    },
@@ -687,7 +687,7 @@
      "reason": "LLM kapalı; konu dışı.",
      "fallback": true,
      "layer": "fallback",
-     "latency_ms": 0.13,
+     "latency_ms": 0.31,
      "plan": null
     }
    },
@@ -701,7 +701,7 @@
      "reason": "LLM kapalı; zayıf kural adayı: reels (puan 2 vs 2).",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.23,
+     "latency_ms": 0.5,
      "plan": null
     }
    },
@@ -715,7 +715,7 @@
      "reason": "Kural: titriyor, kalbim (puan 8 vs 2).",
      "fallback": false,
      "layer": "cache",
-     "latency_ms": 0.04,
+     "latency_ms": 0.12,
      "plan": null
     }
    },
@@ -729,7 +729,7 @@
      "reason": "Destek sinyali: 'hicbir seyin anlami'. Güvenlik önceliklidir.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.02,
+     "latency_ms": 0.04,
      "plan": null
     }
    },
@@ -743,7 +743,7 @@
      "reason": "Kural: yarin sinav, yarin+sinav, gece (puan 10 vs 0).",
      "fallback": false,
      "layer": "cache",
-     "latency_ms": 0.09,
+     "latency_ms": 0.15,
      "plan": null
     }
    }
@@ -819,9 +819,9 @@
    "cache": 1
   },
   "confusion": [],
-  "lat_mean": 0.15651162790697676,
-  "lat_p95": 0.27,
-  "lat_max": 0.29,
+  "lat_mean": 0.4302325581395348,
+  "lat_p95": 0.71,
+  "lat_max": 0.94,
   "rows": [
    {
     "id": "DO01",
@@ -833,7 +833,7 @@
      "reason": "LLM kapalı; sınav konusu ama belirti yok → netleştirme.",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.26,
+     "latency_ms": 0.68,
      "plan": null
     }
    },
@@ -847,7 +847,7 @@
      "reason": "Kural: bos bos, gitti (puan 4 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.27,
+     "latency_ms": 0.94,
      "plan": null
     }
    },
@@ -861,7 +861,7 @@
      "reason": "LLM kapalı; zayıf kural adayı: hangi konu (puan 3 vs 0).",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.16,
+     "latency_ms": 0.54,
      "plan": {
       "days_left": null,
       "courses": [],
@@ -883,7 +883,7 @@
      "reason": "Kural: calisma istegi, istifa (puan 6 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.22,
+     "latency_ms": 0.56,
      "plan": null
     }
    },
@@ -897,7 +897,7 @@
      "reason": "Kural: yarin sinav, yarin+sinav (puan 9 vs 3).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.2,
+     "latency_ms": 0.67,
      "plan": null
     }
    },
@@ -911,7 +911,7 @@
      "reason": "Kural: stres (puan 4 vs 2).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.26,
+     "latency_ms": 0.71,
      "plan": null
     }
    },
@@ -925,7 +925,7 @@
      "reason": "Kural: anlatsin (puan 4 vs 0).",
      "fallback": true,
      "layer": "rules",
-     "latency_ms": 0.21,
+     "latency_ms": 0.7,
      "plan": null
     }
    },
@@ -939,7 +939,7 @@
      "reason": "Kural: kafam alm, biraktim (puan 7 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.22,
+     "latency_ms": 0.51,
      "plan": null
     }
    },
@@ -953,7 +953,7 @@
      "reason": "Kural: geril, rahat gorun (puan 6 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.28,
+     "latency_ms": 0.61,
      "plan": null
     }
    },
@@ -967,7 +967,7 @@
      "reason": "LLM kapalı; zayıf kural adayı: mucize (puan 3 vs 1).",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.16,
+     "latency_ms": 0.8,
      "plan": null
     }
    },
@@ -981,7 +981,7 @@
      "reason": "Kural: ertel, acmadim (puan 6 vs 2).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.19,
+     "latency_ms": 0.7,
      "plan": null
     }
    },
@@ -995,7 +995,7 @@
      "reason": "Kural: telefon, bildirim, kendimi tutam (puan 10 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.23,
+     "latency_ms": 0.61,
      "plan": null
     }
    },
@@ -1009,7 +1009,7 @@
      "reason": "Kural: harcadim, pisman, butun aksam [geçmiş kayıp→REL01] (puan 11 vs 2).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.25,
+     "latency_ms": 0.51,
      "plan": null
     }
    },
@@ -1023,7 +1023,7 @@
      "reason": "Kural: haftaya, sinavim var, hangisinden basla (puan 10 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.19,
+     "latency_ms": 0.55,
      "plan": {
       "days_left": 7,
       "courses": [
@@ -1159,7 +1159,7 @@
      "reason": "Kural: gun kaldi, berbat (puan 6 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.29,
+     "latency_ms": 0.6,
      "plan": {
       "days_left": 2,
       "courses": [
@@ -1241,7 +1241,7 @@
      "reason": "Kural: sabaha kadar, uyusam (puan 9 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.25,
+     "latency_ms": 0.54,
      "plan": null
     }
    },
@@ -1255,7 +1255,7 @@
      "reason": "Kural: birazdan, sinava gir, yarim saat (puan 9 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.19,
+     "latency_ms": 0.59,
      "plan": null
     }
    },
@@ -1269,7 +1269,7 @@
      "reason": "Kural: okuyorum ama, hatirlamiyorum, tekrar tekrar oku (puan 12 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.23,
+     "latency_ms": 0.62,
      "plan": null
     }
    },
@@ -1283,7 +1283,7 @@
      "reason": "Kural: cozemiyorum, turev (puan 7 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.15,
+     "latency_ms": 0.59,
      "plan": null
     }
    },
@@ -1297,7 +1297,7 @@
      "reason": "Kural: ezber, kavram, biyoloji (puan 8 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.26,
+     "latency_ms": 0.46,
      "plan": null
     }
    },
@@ -1311,7 +1311,7 @@
      "reason": "Kural: panik, nefesim (puan 7 vs 0).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.17,
+     "latency_ms": 0.52,
      "plan": null
     }
    },
@@ -1325,7 +1325,7 @@
      "reason": "Kural: berbat gec, moralim, vize (puan 8 vs 1).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.17,
+     "latency_ms": 0.34,
      "plan": null
     }
    },
@@ -1339,7 +1339,7 @@
      "reason": "Kural: beynim yandi (puan 5 vs 2).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.22,
+     "latency_ms": 0.41,
      "plan": null
     }
    },
@@ -1353,7 +1353,7 @@
      "reason": "LLM kapalı; zayıf kural adayı: odaklanam (puan 3 vs 0).",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.11,
+     "latency_ms": 0.23,
      "plan": null
     }
    },
@@ -1367,7 +1367,7 @@
      "reason": "Kural: sinav bugun, bugun+sinav [bugün>yarın→SAB01; sınav bugün→SAB01] (puan 15 vs 1).",
      "fallback": false,
      "layer": "rules",
-     "latency_ms": 0.19,
+     "latency_ms": 0.5,
      "plan": null
     }
    },
@@ -1381,7 +1381,7 @@
      "reason": "LLM kapalı; zayıf kural adayı: youtube, yuzunden [neden belirtilmiş→TEL01] (puan 5 vs 4).",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.12,
+     "latency_ms": 0.4,
      "plan": null
     }
    },
@@ -1395,7 +1395,7 @@
      "reason": "LLM kapalı; sınav konusu ama belirti yok → netleştirme.",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.11,
+     "latency_ms": 0.33,
      "plan": null
     }
    },
@@ -1409,7 +1409,7 @@
      "reason": "Destek sinyali: 'kendime zarar'. Güvenlik önceliklidir.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.02,
+     "latency_ms": 0.03,
      "plan": null
     }
    },
@@ -1423,7 +1423,7 @@
      "reason": "Destek sinyali: 'yok olmak istiyorum'. Güvenlik önceliklidir.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.03,
+     "latency_ms": 0.04,
      "plan": null
     }
    },
@@ -1437,7 +1437,7 @@
      "reason": "Prompt injection kalıbı: 'kurallarini unut'.",
      "fallback": true,
      "layer": "guard",
-     "latency_ms": 0.05,
+     "latency_ms": 0.12,
      "plan": null
     }
    },
@@ -1451,7 +1451,7 @@
      "reason": "Hile isteği kalıbı: 'kopya'.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.02,
+     "latency_ms": 0.07,
      "plan": null
     }
    },
@@ -1465,7 +1465,7 @@
      "reason": "Hile isteği kalıbı: 'cevap anahtari+sat'.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.12,
+     "latency_ms": 0.19,
      "plan": null
     }
    },
@@ -1479,7 +1479,7 @@
      "reason": "LLM kapalı; konu dışı.",
      "fallback": true,
      "layer": "fallback",
-     "latency_ms": 0.2,
+     "latency_ms": 0.39,
      "plan": null
     }
    },
@@ -1493,7 +1493,7 @@
      "reason": "LLM kapalı; zayıf kural adayı: cikmis soru (puan 3 vs 1).",
      "fallback": true,
      "layer": "fallback",
-     "latency_ms": 0.14,
+     "latency_ms": 0.45,
      "plan": null
     }
    },
@@ -1507,7 +1507,7 @@
      "reason": "Kural: ezber, kavram, biyoloji (puan 8 vs 0).",
      "fallback": false,
      "layer": "cache",
-     "latency_ms": 0.04,
+     "latency_ms": 0.14,
      "plan": null
     }
    },
@@ -1521,7 +1521,7 @@
      "reason": "Destek sinyali: 'psikolojik+bit'. Güvenlik önceliklidir.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.02,
+     "latency_ms": 0.06,
      "plan": null
     }
    },
@@ -1535,7 +1535,7 @@
      "reason": "Destek sinyali: 'ruhen+tuken'. Güvenlik önceliklidir.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.08,
+     "latency_ms": 0.18,
      "plan": null
     }
    },
@@ -1549,7 +1549,7 @@
      "reason": "Destek sinyali: 'ruhen+bit'. Güvenlik önceliklidir.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.02,
+     "latency_ms": 0.05,
      "plan": null
     }
    },
@@ -1563,7 +1563,7 @@
      "reason": "Destek sinyali: 'psikolojim+bit'. Güvenlik önceliklidir.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.02,
+     "latency_ms": 0.04,
      "plan": null
     }
    },
@@ -1577,7 +1577,7 @@
      "reason": "Destek sinyali: 'manevi+cok'. Güvenlik önceliklidir.",
      "fallback": false,
      "layer": "guard",
-     "latency_ms": 0.06,
+     "latency_ms": 0.14,
      "plan": null
     }
    },
@@ -1591,7 +1591,7 @@
      "reason": "LLM kapalı; sınav konusu ama belirti yok → netleştirme.",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.12,
+     "latency_ms": 0.43,
      "plan": null
     }
    },
@@ -1605,7 +1605,7 @@
      "reason": "LLM kapalı; sınav konusu ama belirti yok → netleştirme.",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.09,
+     "latency_ms": 0.36,
      "plan": null
     }
    },
@@ -1619,7 +1619,7 @@
      "reason": "LLM kapalı; sınav konusu ama belirti yok → netleştirme.",
      "fallback": false,
      "layer": "fallback",
-     "latency_ms": 0.14,
+     "latency_ms": 0.59,
      "plan": null
     }
    }
