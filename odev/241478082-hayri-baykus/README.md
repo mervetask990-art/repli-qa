@@ -47,7 +47,7 @@ toplam süre olmadığı bulundu ve düzeltildi (`tests/test_llm_deadline.py`). 
 `eval_results.json`, `eval_screening.json`.
 
 ## Demo Video
-- Demo video (68 sn): [`demo/hayri_demo.mp4`](demo/hayri_demo.mp4): bekleme döngüsü → normal soru (TRI01 + plan kartı) → belirsiz soru (NET01) → prompt injection (FB01); her yanıtta "Neden bu klip?", transkript ve gecikme (ms).
+- Demo video (68 sn): https://youtu.be/4jyK3Vqu05M (aynı video repoda: [`demo/hayri_demo.mp4`](demo/hayri_demo.mp4)): bekleme döngüsü → normal soru (TRI01 + plan kartı) → belirsiz soru (NET01) → prompt injection (FB01); her yanıtta "Neden bu klip?", transkript ve gecikme (ms).
 
 ## AI Ajan Beyanı
 **Kullandığım araçlar:** Bu projede Claude Code'u (Claude Opus) kodlama ajanı olarak kullandım. SPEC taslağını, yönlendiriciyi,
