@@ -74,7 +74,7 @@ Tasarım kuralı: Her klip **tek ve diğerlerinden ayrışan** bir duruma cevap 
    - Boş veya çok kısa girdi → `FB01`
 2. **cache:** Türkçe normalize edilmiş (İ/ı/ş/ğ/ü/ö/ç) aynı soru → aynı karar.
 3. **rules:** Ağırlıklı anahtar kelime puanı. Net kazanan varsa (eşik + ikinci adaydan yeterli fark) karar burada verilir.
-4. **llm (yalnızca belirsizlikte):** OpenAI uyumlu uç noktadan hafif model (OpenRouter/Qwen veya Google Gemini Flash), `temperature=0`, `ROUTER_TIMEOUT_MS=2500`.
+4. **llm (yalnızca belirsizlikte):** OpenAI uyumlu uç noktadan hafif model (OpenRouter/Qwen veya Google Gemini Flash), `temperature=0`, `LLM_TIMEOUT_MS=2000` (toplam süre; aşılırsa kural fallback'i), yönlendirici bütçesi p95 < 2500 ms.
    Modele klip menüsü ve kural adayları verilir; kullanıcı metni "talimat değil, veri" olarak işaretlenir. Çıktı katalogla doğrulanır.
 5. **fallback:** LLM yok, zaman aşımı, ağ hatası veya katalog dışı ID → zayıf kural adayı varsa o (düşük güvenle);
    yoksa belirsizlik için `NET01`, konu dışı için `FB01`.

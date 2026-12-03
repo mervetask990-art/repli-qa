@@ -17,7 +17,7 @@ python eval.py              # golden set eval'i → eval_report.md
 
 Diğer komutlar:
 - Tek soru: `python src/router.py "3 gün kaldı 4 ders var"`
-- Birim testleri: `python -m unittest discover -s tests` (36 test)
+- Birim testleri: `python -m unittest discover -s tests` (38 test)
 - Model karşılaştırma (anahtar gerekir): `python eval.py --models gemini-3.5-flash-lite,gemini-2.5-flash --pause 5 --diff-timeout-ms 8000`
   (`.env`de `GEMINI_API_KEY` veya `OPENROUTER_API_KEY`; `--pause` ücretsiz katmanın dakika sınırı içindir)
 - Klipleri yeniden üretme (Windows, Türkçe ses gerekir): `pip install imageio-ffmpeg opencv-python pillow numpy` → `python araclar/klip_uret.py`

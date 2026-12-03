@@ -3,14 +3,16 @@
 
   python server.py            -> http://127.0.0.1:8000
   GET /api/route?q=...        -> SPEC §3 JSON sözleşmesi
-Diğer yollar: index.html, catalog.json ve klipler/ statik olarak sunulur.
-.env, src/ ve tests/ dışarıya kapalıdır.
+Statik olarak YALNIZCA index.html, catalog.json ve klipler/*.mp4|jpg sunulur (izinli liste); geri kalan her yol 404.
+Yasaklı liste yetmiyordu: Windows büyük/küçük harfe duyarsız olduğu için /.ENV, /%2Eenv ve /klipler/../.env
+.env dosyasını (API anahtarını) veriyordu.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -23,7 +25,7 @@ sys.path.insert(0, str(HERE / "src"))
 from router import Router  # noqa: E402
 
 ROUTER = Router()
-BLOCKED = ("/.env", "/src/", "/tests/", "/.git")
+ALLOWED = re.compile(r"^/(?:index\.html|catalog\.json|klipler/[A-Za-z0-9_]+\.(?:mp4|jpg))?$")
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -40,10 +42,13 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(body)
             print(f"[route] {res['latency_ms']:8.2f} ms  {res['layer']:8s} {res['clip_id']}")
             return
-        if any(url.path.startswith(p) for p in BLOCKED):
-            self.send_error(404)
-            return
         super().do_GET()
+
+    def send_head(self):  # GET ve HEAD buradan geçer; ham (çözülmemiş) yol izinli listeyle birebir eşleşmeli
+        if not ALLOWED.match(urlparse(self.path).path):
+            self.send_error(404)
+            return None
+        return super().send_head()
 
     def log_message(self, fmt, *args):   # statik dosya loglarını sustur
         pass
