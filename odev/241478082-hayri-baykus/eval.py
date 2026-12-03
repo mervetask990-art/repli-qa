@@ -186,6 +186,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", help="Virgülle ayrılmış modeller (diferansiyel eval; .env'deki sağlayıcıdan)")
     ap.add_argument("--diff-timeout-ms", type=int, help="Yalnız diferansiyel koşular için LLM zaman aşımı (doğruluğu ağ gecikmesinden ayırmak için); ana ölçüm .env'deki LLM_TIMEOUT_MS ile kalır")
+    ap.add_argument("--keep-differential", action="store_true", help="--models verilmezse önceki eval_results.json'daki "
+                    "diferansiyel sonuçları rapora olduğu gibi taşı (yeniden koşmadan)")
     ap.add_argument("--pause", type=float, default=0.0, help="Sorular arası bekleme, sn (ücretsiz katman sınırı)")
     args = ap.parse_args()
 
@@ -206,6 +208,10 @@ def main() -> int:
         else:
             for m in [x.strip() for x in args.models.split(",") if x.strip()]:
                 extra.append(run(f"Yalnız LLM: {m}", Router(llm_client=llm.from_env(model=m, timeout_ms=args.diff_timeout_ms), force_llm=True), golden, pause))
+    elif args.keep_differential and (HERE / "eval_results.json").exists():
+        extra = json.loads((HERE / "eval_results.json").read_text(encoding="utf-8")).get("differential", [])
+        for m in extra:
+            m["label"] = m["label"].removesuffix(" (önceki koşu)") + " (önceki koşu)"
 
     report = render(main_m, dev_m, extra, ghash, ghash == lock["sha256"])
     analysis = HERE / "eval_analysis.md"
@@ -213,7 +219,7 @@ def main() -> int:
         report += "\n" + analysis.read_text(encoding="utf-8")
     (HERE / "eval_report.md").write_text(report, encoding="utf-8")
     slim = lambda m: {k: v for k, v in m.items() if k != "rows"} | {"rows": [  # noqa: E731
-        {"id": r["id"], "expected": r["expected_clip"], "got": r["got"]} for r in m["rows"]]}
+        {"id": r["id"], "expected": r.get("expected_clip", r.get("expected")), "got": r["got"]} for r in m["rows"]]}
     (HERE / "eval_results.json").write_text(json.dumps(
         {"golden": slim(main_m), "dev": slim(dev_m), "differential": [slim(m) for m in extra]},
         ensure_ascii=False, indent=1), encoding="utf-8")

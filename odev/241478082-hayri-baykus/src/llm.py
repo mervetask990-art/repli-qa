@@ -20,7 +20,7 @@ PROVIDERS = {
     "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY",
                    "qwen/qwen3-30b-a3b-instruct-2507"),
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY",
-               "gemini-2.5-flash"),
+               "gemini-3.5-flash-lite"),
 }
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 LLM_TIMEOUT_MS = 2000

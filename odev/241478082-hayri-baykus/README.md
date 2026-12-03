@@ -35,15 +35,16 @@ Diğer komutlar:
 v1 ile v2 arasındaki fark ve gerçek öğrenci dilindeki daha düşük başarı (%60–70) için [`eval_analysis.md`](eval_analysis.md) dosyasına bakın.
 
 ### LLM açıkken ve iki model karşılaştırması (Bonus 1; Google Gemini ücretsiz katman, 2026-12-03)
-| Konfigürasyon | Top-1 | LLM yanıtladığında doğru | DES01 recall | Geçersiz `clip_id` |
-|---|---:|---:|---:|---:|
-| Hibrit: kural + `gemini-3.5-flash-lite` | **%94,9** | 4/5 | %100 | %0 |
-| Yalnız LLM: `gemini-2.5-flash` | %89,7 | %82 (14/17) | %100 | %0 |
-| Yalnız LLM: `gemini-3.5-flash-lite` | %84,6 | %62 (8/13) | %100 | %0 |
+| Konfigürasyon | Top-1 | LLM yanıtladığında doğru | DES01 recall | Geçersiz `clip_id` | p95 gecikme |
+|---|---:|---:|---:|---:|---:|
+| **Hibrit: kural + `gemini-3.5-flash-lite` (varsayılan, 2 sn bütçe)** | **%94,9** | 2/2 | %100 | %0 | **2015 ms ✅** |
+| Yalnız LLM: `gemini-2.5-flash` (8 sn sınır) | %89,7 | %82 (14/17) | %100 | %0 | 8473 ms |
+| Yalnız LLM: `gemini-3.5-flash-lite` (8 sn sınır) | %84,6 | %62 (8/13) | %100 | %0 | 10733 ms |
 
 LLM, kuralların sustuğu belirsiz cümlelerde değer katıyor; tek başına kurallardan isabetsiz. En sık hatası netleştirme sormak yerine
-tahmin yürütmek. Ücretsiz katmanda yanıtların bir kısmı zaman aşımı/503'e düştü; bu ölçüm sırasında LLM istemcisinin zaman sınırının
-toplam süre olmadığı bulundu ve düzeltildi (`tests/test_llm_deadline.py`). Ayrıntı ve ham veri: [`eval_report.md`](eval_report.md),
+tahmin yürütmek. Ölçüm sırasında LLM istemcisinin zaman sınırının toplam süre olmadığı bulundu ve düzeltildi
+(`tests/test_llm_deadline.py`): hibrit p95 2881 ms ❌ → 2015 ms ✅, kabul eşikleri 10/10. `gemini-2.5-flash` daha isabetli ama 2 sn
+bütçesine yetişemediği için varsayılan model hafif `gemini-3.5-flash-lite`. Ayrıntı ve ham veri: [`eval_report.md`](eval_report.md),
 `eval_results.json`, `eval_screening.json`.
 
 ## Demo Video
