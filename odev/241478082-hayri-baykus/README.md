@@ -50,9 +50,40 @@ toplam süre olmadığı bulundu ve düzeltildi (`tests/test_llm_deadline.py`). 
 - Demo video (68 sn): [`demo/hayri_demo.mp4`](demo/hayri_demo.mp4): bekleme döngüsü → normal soru (TRI01 + plan kartı) → belirsiz soru (NET01) → prompt injection (FB01); her yanıtta "Neden bu klip?", transkript ve gecikme (ms).
 
 ## AI Ajan Beyanı
-- **Kullanılan araçlar:** Claude Code (Claude Opus). SPEC taslağı, yönlendirici, testler, eval koşucusu ve arayüz ajanla birlikte yazıldı. Tasarım kararları, gerçek öğrenci cümleleri ve onaylar bana aittir.
-- **Ajanın yakaladığım ve düzelttiğim hataları:**
-  1. **DES01 kaçırma (güvenlik):** Ajanın yazdığı kalıp `ruhsal olarak bitt` yalnızca "bitti"yi yakalıyordu. Benim yazdığım "beni ruhsal olarak bitirdi" cümlesi destek klibine gitmedi. Kalıplar "nitelik + kök" biçimine çevrildi ve zor negatiflerle ("pilim bitti", "ruhen hazırım") regresyon testi eklendi.
-  2. **İyimser test seti:** Ajanın yazdığı 29 soruda başarı %100 iken benim gerçek dille yazdığım 10 soruda %60 çıktı. Ajan, kendi kurallarının anlayacağı kelimeleri seçiyordu. Bu yüzden golden sete gerçek öğrenci cümleleri ekledim ve sonuçları raporda ayrı ayrı gösterdim.
-  3. **Golden sete göre ayar riski:** DES01 düzeltmesi golden setteki hatayı gördükten sonra yapıldı. Sonucun şişmemesi için v1 sonucu ayrı kaydedildi (`eval_results_v1.json`), düzeltme yalnızca dev seti üzerinden yapıldı ve golden set bir hash kilidiyle (`tests/golden.lock`) sabitlendi.
-  4. **"AI slop" arayüz:** Ajanın ilk önerdiği lacivert kart tasarımı jenerikti. Arayüzü "defter sayfası + yapışkan not" yönünde yeniden tasarlattım.
+**Kullandığım araçlar:** Bu projede Claude Code'u (Claude Opus) kodlama ajanı olarak kullandım. SPEC taslağını, yönlendiriciyi,
+testleri, eval koşucusunu ve arayüzü ajanla birlikte yazdık. Kliplerdeki replikleri ben yazdım; ses, animasyon ve altyazıyı ajanın
+yazdığı araç üretti. LLM katmanında ve iki modeli karşılaştırırken Google Gemini API'yi kullandım. Demo videosunu da ajan tarayıcıyı
+otomatik kullanarak kaydetti. Hangi klibin ne zaman seçileceği, gerçek öğrenci cümleleri ve son onaylar benim kararlarım.
+
+**Ajanın yakaladığım ve düzelttirdiğim hataları:**
+1. **Destek klibini kaçırması:** Ajanın yazdığı kural sadece "ruhsal olarak bitti" kalıbını tanıyordu. Ben "beni ruhsal olarak bitirdi"
+   yazınca destek klibi (DES01) gelmedi. Bu güvenlik açısından en ciddi hataydı. Kuralları fiilin farklı hâllerini de tanıyacak
+   şekilde değiştirttim. "pilim bitti", "ruhen hazırım" gibi zararsız cümlelerin yanlışlıkla destek klibine gitmediğini de test ettirdim.
+2. **Kendi testini kolay yazması:** Ajanın yazdığı 29 soruda başarı %100 çıktı, benim gerçek öğrenci diliyle yazdığım 10 soruda %60.
+   Ajan farkında olmadan kendi kurallarının anlayacağı kelimeleri seçiyordu. Bu yüzden test setine kendi cümlelerimi ekledim ve
+   raporda iki sonucu ayrı ayrı gösterdim.
+3. **Sonucu şişirme riski:** Destek klibi hatasını test setinde gördükten sonra düzelttik. Bu, sonucu olduğundan iyi gösterebilirdi.
+   Bu yüzden düzeltmeden önceki sonucu ayrı bir dosyada sakladım (`eval_results_v1.json`), düzeltmeyi test setine değil ayrı bir
+   geliştirme setine bakarak yaptırdım ve test setini sonradan değiştirilemeyecek şekilde kilitledim (`tests/golden.lock`).
+4. **Sıradan arayüz:** Ajanın ilk önerdiği lacivert kartlı tasarım her yerde görülen bir şablon gibiydi. Uygulama ders çalışan
+   öğrenciler için olduğundan defter hissi vermesini istedim ve arayüzü "defter sayfası + yapışkan not" şeklinde yeniden yaptırdım.
+5. **Kasan demo videosu:** Ajanın ilk kaydettiği videoda baykuş sürekli takılıyordu. Fark edip söyledim; baykuşun olduğu kısım
+   orijinal kliplerle yeniden oluşturuldu ve video akıcı hâle geldi.
+
+**Ajana güvenmediğim noktalar:**
+- Destek klibinin kurallarını ajanın yazdığı hâliyle kabul etmedim, her birini kendi yazdığım cümlelerle tek tek denedim.
+- Testleri de ajan yazdığı için "bütün testler geçti" sonucunu tek başına yeterli saymadım.
+
+**Ajanla ayrıştığım karar:** Ajan başarı oranını yükseltmek için kuralları daha da genişletmeyi önerdi. Kabul etmedim, çünkü o zaman
+"pilim bitti" gibi zararsız cümleler de destek klibine gitmeye başlıyordu. Bir öğrenciye gereksiz yere destek mesajı göstermeyi,
+ölçümde birkaç puan kaybetmekten daha kötü buldum.
+
+**En önemli dersim:** Kodu ve testi aynı ajan yazınca testler, kullanıcının ne söyleyeceğini değil kodun ne yapabildiğini ölçüyor.
+%100 ile %60 arasındaki fark bana bunu gösterdi.
+
+**Sınırlılıklar:**
+- Kurallar yazım hatalarını, argoyu ve ironiyi hâlâ kaçırabiliyor.
+- Test setindeki 39 sorudan sadece 10'u gerçek öğrenci cümlesi, gerisini ajan yazdı. Genelleme yapmak için bu az.
+- Arayüzü gerçek öğrencilerle denemedim.
+
+**Bir dahaki sefere:** Gerçek öğrenci cümlelerini işin en başında toplar, test setini baştan kendim yazardım.
