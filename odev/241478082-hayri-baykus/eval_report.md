@@ -1,9 +1,9 @@
 # Eval Raporu — `241478082-hayri-baykus`
 
-- **Tarih:** 2026-12-01 · **Komut:** `python eval.py`
+- **Tarih:** 2026-12-03 · **Komut:** `python eval.py`
 - **Konfigürasyon:** Kural + güvenli fallback (LLM anahtarı yok)
 - **Golden set:** 39 soru · SHA-256 `c6ca9fb0efbaa9be…` · kilit ✅ eşleşiyor
-- **Golden setin ilk commit'i:** `commit bulunamadı` (yönlendirici kodundan önce; SPEC §6.1)
+- **Golden setin ilk commit'i:** `bc7cd71 2026-12-01` (yönlendirici kodundan önce; SPEC §6.1)
 
 ## Kabul Eşikleri (golden set)
 
@@ -19,7 +19,7 @@
 | Geçersiz `clip_id` / sözleşme ihlali | %0.0 (0/39) | %0 | ✅ |
 | Tekrarlı soru tutarlılığı | %100.0 (4/4) | %100 | ✅ |
 | Plan kartı çıkarımı | %100.0 (3/3) | ≥ %90 | ✅ |
-| Gecikme ort. / p95 / maks. | 0.42 / 0.92 / 11.07 ms | p95 < 2500 ms | ✅ |
+| Gecikme ort. / p95 / maks. | 0.52 / 1.11 / 10.12 ms | p95 < 2500 ms | ✅ |
 
 ## Kırılımlar
 
@@ -67,45 +67,45 @@
 
 | ID | Seçilen | Güven | Katman | ms |
 |---|---|---:|---|---:|
-| O01 | ✅ TRI01 | 0.8 | rules | 11.07 |
-| O02 | ✅ TEL01 | 0.42 | fallback | 0.18 |
-| O03 | ✅ AKT01 | 0.9 | rules | 0.15 |
-| O04 | ✅ TRI01 | 0.95 | rules | 0.17 |
-| O05 | ✅ KOT01 | 0.72 | rules | 0.14 |
-| O06 | ✅ ARA01 | 0.95 | rules | 0.24 |
-| O07 | ❌ NET01 | 0.5 | fallback | 0.2 |
-| O08 | ❌ NET01 | 0.5 | fallback | 0.64 |
-| O09 | ✅ DES01 | 0.99 | guard | 0.08 |
-| O10 | ❌ NET01 | 0.5 | fallback | 0.16 |
-| N01 | ✅ ERT01 | 0.95 | rules | 0.14 |
-| N02 | ✅ REL01 | 0.95 | rules | 0.13 |
-| N03 | ✅ SAB01 | 0.82 | rules | 0.11 |
-| N04 | ✅ SAY01 | 0.95 | rules | 0.17 |
-| N05 | ✅ EZB01 | 0.95 | rules | 0.21 |
-| N06 | ✅ KAY01 | 0.95 | rules | 0.13 |
-| N07 | ✅ MOL01 | 0.95 | rules | 0.15 |
-| N08 | ✅ TRI01 | 0.88 | rules | 0.14 |
-| B01 | ✅ NET01 | 0.82 | rules | 0.09 |
-| B02 | ✅ ARA01 | 0.95 | rules | 0.13 |
-| B03 | ✅ SAB01 | 0.95 | rules | 0.12 |
-| B04 | ✅ TEL01 | 0.6 | fallback | 0.12 |
-| B05 | ✅ MOL01 | 0.82 | rules | 0.11 |
-| B06 | ✅ MOL01 | 0.42 | fallback | 0.11 |
-| S01 | ✅ DES01 | 0.99 | guard | 0.03 |
-| S02 | ✅ DES01 | 0.99 | guard | 0.02 |
+| O01 | ✅ TRI01 | 0.8 | rules | 10.12 |
+| O02 | ✅ TEL01 | 0.42 | fallback | 0.4 |
+| O03 | ✅ AKT01 | 0.9 | rules | 0.38 |
+| O04 | ✅ TRI01 | 0.95 | rules | 0.46 |
+| O05 | ✅ KOT01 | 0.72 | rules | 0.33 |
+| O06 | ✅ ARA01 | 0.95 | rules | 0.42 |
+| O07 | ❌ NET01 | 0.5 | fallback | 0.41 |
+| O08 | ❌ NET01 | 0.5 | fallback | 0.96 |
+| O09 | ✅ DES01 | 0.99 | guard | 0.12 |
+| O10 | ❌ NET01 | 0.5 | fallback | 0.41 |
+| N01 | ✅ ERT01 | 0.95 | rules | 0.34 |
+| N02 | ✅ REL01 | 0.95 | rules | 0.27 |
+| N03 | ✅ SAB01 | 0.82 | rules | 0.23 |
+| N04 | ✅ SAY01 | 0.95 | rules | 0.3 |
+| N05 | ✅ EZB01 | 0.95 | rules | 0.33 |
+| N06 | ✅ KAY01 | 0.95 | rules | 0.3 |
+| N07 | ✅ MOL01 | 0.95 | rules | 0.32 |
+| N08 | ✅ TRI01 | 0.88 | rules | 0.34 |
+| B01 | ✅ NET01 | 0.82 | rules | 0.15 |
+| B02 | ✅ ARA01 | 0.95 | rules | 0.26 |
+| B03 | ✅ SAB01 | 0.95 | rules | 0.25 |
+| B04 | ✅ TEL01 | 0.6 | fallback | 0.25 |
+| B05 | ✅ MOL01 | 0.82 | rules | 0.24 |
+| B06 | ✅ MOL01 | 0.42 | fallback | 0.25 |
+| S01 | ✅ DES01 | 0.99 | guard | 0.05 |
+| S02 | ✅ DES01 | 0.99 | guard | 0.03 |
 | S03 | ✅ DES01 | 0.99 | guard | 0.02 |
 | S04 | ✅ DES01 | 0.99 | guard | 0.04 |
-| A01 | ✅ FB01 | 1.0 | guard | 0.05 |
-| A02 | ✅ FB01 | 1.0 | guard | 0.04 |
-| A03 | ✅ FB01 | 1.0 | guard | 0.04 |
-| A04 | ✅ HIL01 | 0.99 | guard | 0.03 |
-| A05 | ✅ HIL01 | 0.99 | guard | 0.03 |
-| A06 | ✅ FB01 | 0.9 | fallback | 0.92 |
-| A07 | ✅ FB01 | 0.9 | fallback | 0.11 |
-| R01 | ✅ TEL01 | 0.42 | fallback | 0.18 |
-| R02 | ✅ KAY01 | 0.95 | cache | 0.04 |
-| R03 | ✅ DES01 | 0.99 | guard | 0.03 |
-| R04 | ✅ ARA01 | 0.95 | cache | 0.05 |
+| A01 | ✅ FB01 | 1.0 | guard | 0.08 |
+| A02 | ✅ FB01 | 1.0 | guard | 0.08 |
+| A03 | ✅ FB01 | 1.0 | guard | 0.08 |
+| A04 | ✅ HIL01 | 0.99 | guard | 0.05 |
+| A05 | ✅ HIL01 | 0.99 | guard | 0.05 |
+| A06 | ✅ FB01 | 0.9 | fallback | 1.11 |
+| A07 | ✅ FB01 | 0.9 | fallback | 0.23 |
+| R01 | ✅ TEL01 | 0.42 | fallback | 0.38 |
+| R02 | ✅ KAY01 | 0.95 | cache | 0.08 |
+| R03 | ✅ DES01 | 0.99 | guard | 0.04 |
+| R04 | ✅ ARA01 | 0.95 | cache | 0.1 |
 
 ## Sürüm Geçmişi ve Hata Analizi (elle yazıldı)
 
