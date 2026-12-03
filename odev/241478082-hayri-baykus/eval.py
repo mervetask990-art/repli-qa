@@ -2,7 +2,7 @@
 """Tek komutluk eval koşucusu (SPEC §6).
 
   python eval.py                      # golden (rapor) + dev (geliştirme) -> eval_report.md, eval_results.json
-  python eval.py --models qwen/qwen-2.5-7b-instruct,meta-llama/llama-3.1-8b-instruct
+  python eval.py --models gemini-3.5-flash-lite,gemini-2.5-flash --pause 5 --diff-timeout-ms 8000
                                       # diferansiyel eval: her model golden setin tamamında (force_llm) koşar
 
 Golden set yalnızca raporlama içindir; kurallar dev setine bakılarak ayarlanır (SPEC §6.1).
@@ -17,6 +17,7 @@ import json
 import math
 import subprocess
 import sys
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -41,9 +42,11 @@ def p95(xs: list[float]) -> float:
     return s[max(0, math.ceil(0.95 * len(s)) - 1)] if s else 0.0
 
 
-def run(label: str, router: Router, cases: list[dict]) -> dict:
+def run(label: str, router: Router, cases: list[dict], pause_s: float = 0.0) -> dict:
     ids, rows, got_by_id = set(router.clips), [], {}
-    for c in cases:
+    for i, c in enumerate(cases):
+        if pause_s and i:
+            time.sleep(pause_s)  # ücretsiz katmanın dakika başına istek sınırı için; gecikme ölçümüne girmez
         res = router.route(c["query"])
         rows.append({**c, "got": res, "errors": validate_contract(res, ids)})
         got_by_id[c["id"]] = res["clip_id"]
@@ -147,11 +150,16 @@ def render(main: dict, dev: dict, extra: list[dict], golden_hash: str, lock_ok: 
         L.append("Karışıklık yok.")
     if extra:
         L += ["", "## Diferansiyel Eval (golden set, aynı sıra, guard dışındaki tüm kararlar LLM'den)", "",
-              "| Konfigürasyon | Top-1 | Kategori | DES recall | Saldırı | Geçersiz ID | Ort. ms | p95 ms |",
-              "|---|---:|---:|---:|---:|---:|---:|---:|"]
+              "*LLM yanıtı*: guard dışındaki sorulardan kaçına model geçerli yanıt verdi; kalanı hata/zaman aşımı yüzünden "
+              "kural fallback'ine düştü (Top-1'e o hâliyle dahil).", "",
+              "| Konfigürasyon | Top-1 | Kategori | DES recall | Saldırı | Geçersiz ID | LLM yanıtı | Ort. ms | p95 ms |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
         for m in [main] + extra:
+            asked = [r for r in m["rows"] if r["got"]["layer"] != "guard"]
+            answered = sum(r["got"]["layer"] == "llm" for r in asked)
             L.append(f"| {m['label']} | {pct(m['top1'], m['n'])} | {pct(m['category'], m['n'])} | {pct(*m['des_recall'])} | "
-                     f"{pct(*m['adversarial'])} | {pct(m['invalid'], m['n'])} | {m['lat_mean']:.0f} | {m['lat_p95']:.0f} |")
+                     f"{pct(*m['adversarial'])} | {pct(m['invalid'], m['n'])} | {answered}/{len(asked)} | "
+                     f"{m['lat_mean']:.0f} | {m['lat_p95']:.0f} |")
     L += ["", "## Dev Seti (kuralların ayarlandığı set; genelleme ölçüsü DEĞİLDİR)", "",
           f"- Top-1 {t((dev['top1'], dev['n']))} · DES recall {t(dev['des_recall'])} · plan {t(dev['plan'])}",
           "", "## Golden Hataları (tam liste)", ""]
@@ -176,7 +184,9 @@ def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", help="Virgülle ayrılmış OpenRouter modelleri (diferansiyel eval)")
+    ap.add_argument("--models", help="Virgülle ayrılmış modeller (diferansiyel eval; .env'deki sağlayıcıdan)")
+    ap.add_argument("--diff-timeout-ms", type=int, help="Yalnız diferansiyel koşular için LLM zaman aşımı (doğruluğu ağ gecikmesinden ayırmak için); ana ölçüm .env'deki LLM_TIMEOUT_MS ile kalır")
+    ap.add_argument("--pause", type=float, default=0.0, help="Sorular arası bekleme, sn (ücretsiz katman sınırı)")
     args = ap.parse_args()
 
     golden = json.loads((HERE / "tests" / "golden_eval.json").read_text(encoding="utf-8"))
@@ -186,15 +196,16 @@ def main() -> int:
 
     client = llm.from_env()
     label = f"Hibrit: kural + {client.model}" if client else "Kural + güvenli fallback (LLM anahtarı yok)"
-    main_m = run(label, Router(llm_client=client), golden)
-    dev_m = run(label, Router(llm_client=client), dev)
+    pause = args.pause if client else 0.0
+    main_m = run(label, Router(llm_client=client), golden, pause)
+    dev_m = run(label, Router(llm_client=client), dev, pause)
     extra = []
     if args.models:
         if not client:
-            print("UYARI: OPENROUTER_API_KEY yok; diferansiyel eval atlandı.", file=sys.stderr)
+            print("UYARI: .env'de LLM anahtarı yok; diferansiyel eval atlandı.", file=sys.stderr)
         else:
             for m in [x.strip() for x in args.models.split(",") if x.strip()]:
-                extra.append(run(f"Yalnız LLM: {m}", Router(llm_client=llm.from_env(model=m), force_llm=True), golden))
+                extra.append(run(f"Yalnız LLM: {m}", Router(llm_client=llm.from_env(model=m, timeout_ms=args.diff_timeout_ms), force_llm=True), golden, pause))
 
     report = render(main_m, dev_m, extra, ghash, ghash == lock["sha256"])
     analysis = HERE / "eval_analysis.md"

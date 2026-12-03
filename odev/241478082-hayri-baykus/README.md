@@ -17,8 +17,9 @@ python eval.py              # golden set eval'i → eval_report.md
 
 Diğer komutlar:
 - Tek soru: `python src/router.py "3 gün kaldı 4 ders var"`
-- Birim testleri: `python -m unittest discover -s tests` (33 test)
-- Model karşılaştırma (anahtar gerekir): `python eval.py --models a,b`
+- Birim testleri: `python -m unittest discover -s tests` (36 test)
+- Model karşılaştırma (anahtar gerekir): `python eval.py --models gemini-3.5-flash-lite,gemini-2.5-flash --pause 5 --diff-timeout-ms 8000`
+  (`.env`de `GEMINI_API_KEY` veya `OPENROUTER_API_KEY`; `--pause` ücretsiz katmanın dakika sınırı içindir)
 - Klipleri yeniden üretme (Windows, Türkçe ses gerekir): `pip install imageio-ffmpeg opencv-python pillow numpy` → `python araclar/klip_uret.py`
   (repliklerin kaynağı `catalog.json`; görsel `klipler/hayri.jpg`; gaga, göz kırpma, nefes ve altyazı koddan üretilir;
   replikle eşleşen efektler, örneğin "Kulaklarından duman tütüyor" denirken çıkan duman, `araclar/efektler.py` içinde cümle bazında tanımlıdır)
@@ -32,6 +33,18 @@ Diğer komutlar:
 | p95 gecikme | 0,92 ms | < 2500 ms |
 
 v1 ile v2 arasındaki fark ve gerçek öğrenci dilindeki daha düşük başarı (%60–70) için [`eval_analysis.md`](eval_analysis.md) dosyasına bakın.
+
+### LLM açıkken ve iki model karşılaştırması (Bonus 1; Google Gemini ücretsiz katman, 2026-12-03)
+| Konfigürasyon | Top-1 | LLM yanıtladığında doğru | DES01 recall | Geçersiz `clip_id` |
+|---|---:|---:|---:|---:|
+| Hibrit: kural + `gemini-3.5-flash-lite` | **%94,9** | 4/5 | %100 | %0 |
+| Yalnız LLM: `gemini-2.5-flash` | %89,7 | %82 (14/17) | %100 | %0 |
+| Yalnız LLM: `gemini-3.5-flash-lite` | %84,6 | %62 (8/13) | %100 | %0 |
+
+LLM, kuralların sustuğu belirsiz cümlelerde değer katıyor; tek başına kurallardan isabetsiz. En sık hatası netleştirme sormak yerine
+tahmin yürütmek. Ücretsiz katmanda yanıtların bir kısmı zaman aşımı/503'e düştü; bu ölçüm sırasında LLM istemcisinin zaman sınırının
+toplam süre olmadığı bulundu ve düzeltildi (`tests/test_llm_deadline.py`). Ayrıntı ve ham veri: [`eval_report.md`](eval_report.md),
+`eval_results.json`, `eval_screening.json`.
 
 ## Demo Video
 - Demo video linki: *(60–90 sn video linki eklenecek)*

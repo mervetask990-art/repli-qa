@@ -1,4 +1,4 @@
-"""OpenRouter istemcisi (yalnızca standart kütüphane) ve katı çıktı ayrıştırıcısı (SPEC §4.3).
+"""OpenAI uyumlu sohbet istemcisi: OpenRouter veya Google Gemini (yalnızca standart kütüphane) ve katı çıktı ayrıştırıcısı (SPEC §4.3).
 
 Router'a tek bir şey sağlar: choose(soru, menü, adaylar) -> {"clip_id", "confidence", "reason"}.
 Her hata, türünü taşıyan LLMError'a çevrilir; karar mantığı router.py'dedir.
@@ -10,11 +10,18 @@ import json
 import os
 import re
 import socket
+import threading
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-API_URL = "https://openrouter.ai/api/v1/chat/completions"
+# sağlayıcı -> (uç nokta, anahtar değişkeni, varsayılan model). İkisi de aynı OpenAI sohbet biçimini konuşur.
+PROVIDERS = {
+    "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY",
+                   "qwen/qwen3-30b-a3b-instruct-2507"),
+    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY",
+               "gemini-2.5-flash"),
+}
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 LLM_TIMEOUT_MS = 2000
 LLM_MAX_TOKENS = 80
@@ -78,9 +85,11 @@ def load_env(path: Path = ENV_PATH) -> None:
             os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 
-class OpenRouterClient:
-    def __init__(self, api_key: str, model: str, timeout_ms: int = LLM_TIMEOUT_MS, use_schema: bool = True):
+class ChatClient:
+    def __init__(self, api_key: str, model: str, timeout_ms: int = LLM_TIMEOUT_MS, use_schema: bool = True,
+                 api_url: str = PROVIDERS["openrouter"][0], reasoning_effort: str = ""):
         self.api_key, self.model, self.use_schema = api_key, model, use_schema
+        self.api_url, self.reasoning_effort = api_url, reasoning_effort
         self.timeout_s = max(0.2, timeout_ms / 1000)
 
     def choose(self, query: str, menu: list[dict], candidates: list[str]) -> dict:
@@ -94,12 +103,13 @@ class OpenRouterClient:
         }
         if self.use_schema:
             payload["response_format"] = RESPONSE_SCHEMA
-        req = urllib.request.Request(API_URL, data=json.dumps(payload).encode("utf-8"), method="POST", headers={
+        if self.reasoning_effort:  # ör. Gemini 2.5 Flash: "none" düşünmeyi kapatır, gecikmeyi düşürür
+            payload["reasoning_effort"] = self.reasoning_effort
+        req = urllib.request.Request(self.api_url, data=json.dumps(payload).encode("utf-8"), method="POST", headers={
             "Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json",
             "X-Title": "repli-qa hayri-baykus"})
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
-                body = json.loads(r.read().decode("utf-8"))
+            body = self._post_with_deadline(req)
         except (socket.timeout, TimeoutError) as e:
             raise LLMError("llm_timeout", str(e)) from e
         except urllib.error.HTTPError as e:
@@ -115,12 +125,40 @@ class OpenRouterClient:
             raise LLMError("llm_schema_error", "beklenmeyen API yanıtı") from e
         return parse_strict(text, {m["clip_id"] for m in menu})
 
+    def _post_with_deadline(self, req: urllib.request.Request) -> dict:
+        """timeout_s'yi TOPLAM süre olarak uygular. urllib'in timeout'u her soket işlemine ayrı ayrı uygulanır
+        (bağlanma, el sıkışma, her okuma), bu yüzden yavaş damlayan bir yanıt sınırı katlarca aşabiliyordu
+        (ölçülen: 2000 ms sınırla 3069 ms). İstek bir iş parçacığında koşar; süre dolunca beklemeyi bırakırız,
+        yarıda kalan istek arka planda kendi soket sınırıyla kapanır ve sonucu yok sayılır."""
+        box: dict = {}
 
-def from_env(model: str | None = None) -> OpenRouterClient | None:
+        def work() -> None:
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
+                    box["body"] = json.loads(r.read().decode("utf-8"))
+            except BaseException as e:  # noqa: BLE001 — ana iş parçacığında yeniden fırlatılır
+                box["error"] = e
+
+        t = threading.Thread(target=work, daemon=True)
+        t.start()
+        t.join(self.timeout_s)
+        if t.is_alive():
+            raise TimeoutError(f"toplam süre {self.timeout_s * 1000:.0f} ms aşıldı")
+        if "error" in box:
+            raise box["error"]
+        return box["body"]
+
+
+def from_env(model: str | None = None, timeout_ms: int | None = None) -> ChatClient | None:
+    """LLM_PROVIDER (openrouter | gemini) verilmezse anahtarı dolu olan sağlayıcı seçilir; anahtar yoksa None."""
     load_env()
-    key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if not key or key.startswith("your_"):
+    keys = {name: os.environ.get(var, "").strip() for name, (_, var, _) in PROVIDERS.items()}
+    keys = {k: v for k, v in keys.items() if v and not v.startswith("your_")}
+    provider = os.environ.get("LLM_PROVIDER", "").strip().lower() or next(iter(keys), "")
+    if provider not in keys:
         return None
-    return OpenRouterClient(key, model or os.environ.get("OPENROUTER_MODEL", "qwen/qwen-2.5-7b-instruct"),
-                            int(os.environ.get("LLM_TIMEOUT_MS", LLM_TIMEOUT_MS)),
-                            os.environ.get("OPENROUTER_JSON_SCHEMA", "1") != "0")
+    url, _, default_model = PROVIDERS[provider]
+    return ChatClient(keys[provider], model or os.environ.get("LLM_MODEL") or default_model,
+                      timeout_ms or int(os.environ.get("LLM_TIMEOUT_MS", LLM_TIMEOUT_MS)),
+                      os.environ.get("LLM_JSON_SCHEMA", "1") != "0", url,
+                      os.environ.get("LLM_REASONING_EFFORT", "").strip())
