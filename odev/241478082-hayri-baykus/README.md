@@ -5,6 +5,8 @@ Final haftasındaki öğrenci takıldığı noktayı tek cümleyle yazar ("başl
 5 dakikada yapılabilecek tek bir eylemle biter. Umutsuzluk sinyali taşıyan her mesaj, konusundan bağımsız
 olarak önce destek klibine (DES01) gider. Ayrıntılar için [`SPEC.md`](SPEC.md).
 
+**Neden bu konuyu seçtim:** Bu konuyu seçmemdeki amaç şuydu: Çevremdeki arkadaşlarımın ve benim aramda geçen, sınav haftalarındaki en sık konuşma "Sınava çalışamıyorum, yoruldum, yapamazsam?" ve "Nereden başlayacağım?" sorusuydu. Ben de yapay zekâ ile bu konuda mesajlaşırken, sanki arkadaşlarının karşısındaymış gibi, sınav çalışırken kendini yalnız hissedene destek olan ve 7/24 yanında olan bir model uygulama gerçekleştirmek istedim. Amacım sınav stresini ve paniğini azaltıp motivasyonu yüksek tutmaktır.
+
 **Yol B (Bonus 2):** 16 özgün yanıt klibi + 1 bekleme döngüsü (`LOOP01`), hepsi `klipler/` içinde. Replikler bu
 çalışma için yazıldı; ses, animasyon ve altyazı `araclar/klip_uret.py` ile üretildi.
 
@@ -54,7 +56,8 @@ bütçesine yetişemediği için varsayılan model hafif `gemini-3.5-flash-lite`
 **Kullandığım araçlar:** Bu projede Claude Code'u (Claude Opus) kodlama ajanı olarak kullandım. SPEC taslağını, yönlendiriciyi,
 testleri, eval koşucusunu ve arayüzü ajanla birlikte yazdık. Kliplerdeki replikleri ben yazdım; ses, animasyon ve altyazıyı ajanın
 yazdığı araç üretti. LLM katmanında ve iki modeli karşılaştırırken Google Gemini API'yi kullandım. Demo videosunu da ajan tarayıcıyı
-otomatik kullanarak kaydetti. Hangi klibin ne zaman seçileceği, gerçek öğrenci cümleleri ve son onaylar benim kararlarım.
+otomatik kullanarak kaydetti. Hangi klibin ne zaman seçileceği, gerçek öğrenci cümleleri ve son onaylar benim kararlarım. Aynı zamanda her adımı kontrol ederek, hoşuma gitmeyen yerlerde yapay zekâyı
+yönlendirerek ve bilmediğim kısımları sorarak projeyi hibrit bir şekilde gerçekleştirdik.
 
 **Ajanın yakaladığım ve düzelttirdiğim hataları:**
 1. **Destek klibini kaçırması:** Ajanın yazdığı kural sadece "ruhsal olarak bitti" kalıbını tanıyordu. Ben "beni ruhsal olarak bitirdi"
@@ -87,4 +90,4 @@ otomatik kullanarak kaydetti. Hangi klibin ne zaman seçileceği, gerçek öğre
 - Test setindeki 39 sorudan sadece 10'u gerçek öğrenci cümlesi, gerisini ajan yazdı. Genelleme yapmak için bu az.
 - Arayüzü gerçek öğrencilerle denemedim.
 
-**Bir dahaki sefere:** Gerçek öğrenci cümlelerini işin en başında toplar, test setini baştan kendim yazardım.
+**Bir dahaki sefere:** Gerçek öğrenci cümlelerini farklı kişilerden işin en başında toplar, test setini baştan kendim yazardım.
