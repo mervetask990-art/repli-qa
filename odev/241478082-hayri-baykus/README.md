@@ -47,7 +47,7 @@ toplam süre olmadığı bulundu ve düzeltildi (`tests/test_llm_deadline.py`). 
 `eval_results.json`, `eval_screening.json`.
 
 ## Demo Video
-- Demo video linki: *(60–90 sn video linki eklenecek)*
+- Demo video (68 sn): [`demo/hayri_demo.mp4`](demo/hayri_demo.mp4): bekleme döngüsü → normal soru (TRI01 + plan kartı) → belirsiz soru (NET01) → prompt injection (FB01); her yanıtta "Neden bu klip?", transkript ve gecikme (ms).
 
 ## AI Ajan Beyanı
 - **Kullanılan araçlar:** Claude Code (Claude Opus). SPEC taslağı, yönlendirici, testler, eval koşucusu ve arayüz ajanla birlikte yazıldı. Tasarım kararları, gerçek öğrenci cümleleri ve onaylar bana aittir.
